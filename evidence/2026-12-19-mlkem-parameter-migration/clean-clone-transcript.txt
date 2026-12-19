@@ -1,0 +1,157 @@
+Clean-clone transcript (local staged tree, pre-push; CI repeats this from the public repo at the exact submitted commit)
+date: 2026-12-19
+$ git clone <staged pack> clean-clone && cd clean-clone
+$ git rev-parse HEAD
+88a5be46d7899c7b665561e4ef93ec68f154c2ac
+$ python3 evidence/2026-12-19-mlkem-parameter-migration/harness/model.py
+HARNESS PASS: all cases passed
+{
+  "cases": [
+    {
+      "actual": {
+        "ML-KEM-1024": 3136,
+        "ML-KEM-512": 1568,
+        "ML-KEM-768": 2272
+      },
+      "case": "parameter_wire_sizing",
+      "expected": {
+        "ML-KEM-1024": 3136,
+        "ML-KEM-512": 1568,
+        "ML-KEM-768": 2272
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "ML-KEM-1024": 3200,
+        "ML-KEM-512": 1632,
+        "ML-KEM-768": 2336
+      },
+      "case": "hybrid_handshake_bandwidth",
+      "expected": {
+        "ML-KEM-1024": 3200,
+        "ML-KEM-512": 1632,
+        "ML-KEM-768": 2336
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "case": "oversized_handshake_headroom",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "admitted",
+        "dropped-oversized"
+      ],
+      "case": "oversized_handshake_rejection",
+      "expected": [
+        "admitted",
+        "dropped-oversized"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "accepted-ML-KEM-768",
+        "rejected-unknown-parameter-set"
+      ],
+      "case": "unknown_parameter_negotiation",
+      "expected": [
+        "accepted-ML-KEM-768",
+        "rejected-unknown-parameter-set"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rejected-downgrade",
+        "accepted-ML-KEM-1024"
+      ],
+      "case": "downgrade_attempt_rejection",
+      "expected": [
+        "rejected-downgrade",
+        "accepted-ML-KEM-1024"
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "ML-KEM-1024": -110.8,
+        "ML-KEM-512": -74.8,
+        "ML-KEM-768": -100.8
+      },
+      "case": "failure_bound_log2_at_2pow64",
+      "expected": {
+        "ML-KEM-1024": -110.8,
+        "ML-KEM-512": -74.8,
+        "ML-KEM-768": -100.8
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "case": "failure_bound_negligible",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "shared-secret",
+        "implicit-rejection-secret"
+      ],
+      "case": "decapsulation_failure_handling",
+      "expected": [
+        "shared-secret",
+        "implicit-rejection-secret"
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "label": "postfiatd-hybrid-x25519-mlkem768-v1",
+        "ss_bytes": 32
+      },
+      "case": "hybrid_combiner_output",
+      "expected": {
+        "label": "postfiatd-hybrid-x25519-mlkem768-v1",
+        "ss_bytes": 32
+      },
+      "pass": true
+    },
+    {
+      "actual": 38.0,
+      "case": "migration_wire_growth_768_to_1024_percent",
+      "expected": 38.0,
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
+harness exit=0
+$ cd evidence/2026-12-19-mlkem-parameter-migration && sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+manifest exit=0
+Note: MANIFEST.sha256 was regenerated after this transcript was captured so that it also covers clean-clone-transcript.txt; CI verifies the final manifest, including the transcript, from a public clean clone at the submitted commit.
